@@ -1,0 +1,15 @@
+tables:
+  customers:
+    null_checks: [name, email, customer_id]
+    null_threshold: 0.05
+    duplicate_keys: [customer_id]
+    row_count_min: 100
+    row_count_max: 1000000
+  orders:
+    null_checks: [order_id, customer_id]
+    null_threshold: 0.0
+    duplicate_keys: [order_id]
+    referential_integrity:
+      - column: customer_id
+        ref_table: customers
+        ref_column: customer_id
